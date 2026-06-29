@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3D Store · Peças impressas em 3D, feitas com carinho</title>
+<meta name="description" content="Chaveiros, dragões articulados, polvos, peças decorativas e presentes criativos impressos em 3D. Atendimento pelo WhatsApp." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush-50:#fef0f5; --blush-100:#fce4ec; --blush-200:#f8c8d8;
+    --rose-400:#e88aab; --rose-600:#c45c7c; --ink:#2b1620;
+    --bg:#fef7f9; --muted:#7a5868; --border:#f1d6e0; --wa:#25d366;
+    --serif:"Instrument Serif", "Times New Roman", serif;
+    --sans:"Work Sans", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.05;margin:0}
+  .italic{font-family:var(--serif);font-style:italic;color:var(--rose-600)}
+  .container{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+  @media(min-width:640px){.container{padding:0 2rem}}
+  .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--rose-600);font-weight:500}
+  .eyebrow::before{content:"";height:1px;width:1.5rem;background:var(--rose-400)}
+  .btn-primary{display:inline-flex;align-items:center;gap:.5rem;background:var(--ink);color:#fff;padding:.875rem 1.5rem;border-radius:9999px;font-size:.875rem;font-weight:500;transition:background .2s}
+  .btn-primary:hover{background:var(--rose-600)}
+  .btn-ghost{display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--border);color:var(--ink);padding:.875rem 1.5rem;border-radius:9999px;font-size:.875rem;font-weight:500;transition:all .2s}
+  .btn-ghost:hover{border-color:var(--rose-400);color:var(--rose-600)}
+  .link{display:inline-flex;align-items:center;gap:.4rem;font-size:.875rem;font-weight:500;color:var(--ink)}
+  .link:hover{color:var(--rose-600)}
+  .muted{color:var(--muted)}
+  .grain{background-image:radial-gradient(rgba(196,92,124,.04) 1px,transparent 1px);background-size:18px 18px}
+  /* Nav */
+  header.nav{border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 0}
+  .logo{display:inline-flex;align-items:baseline;gap:.35rem}
+  .logo .a{font-family:var(--serif);font-size:1.5rem;color:var(--ink)}
+  .logo .b{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--rose-600)}
+  .nav-links{display:none;gap:1.75rem;font-size:.875rem;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  @media(min-width:768px){.nav-links{display:flex}}
+  /* Hero */
+  .hero{padding:4rem 0 5rem}
+  @media(min-width:640px){.hero{padding:6rem 0 7rem}}
+  .hero-grid{display:grid;gap:3rem;align-items:center}
+  @media(min-width:1024px){.hero-grid{grid-template-columns:1.1fr 1fr}}
+  .hero h1{margin-top:1.5rem;font-size:3rem}
+  @media(min-width:640px){.hero h1{font-size:3.75rem}}
+  @media(min-width:768px){.hero h1{font-size:4.5rem}}
+  .hero p.lead{margin:1.75rem 0 0;max-width:28rem;color:var(--muted);font-size:1.05rem;line-height:1.65}
+  .hero .actions{margin-top:2.25rem;display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+  .hero .meta{margin-top:2.5rem;display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.75rem;color:var(--muted)}
+  .hero .meta span{display:inline-flex;align-items:center;gap:.5rem}
+  .hero .meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose-400)}
+  /* Collage */
+  .collage{max-width:28rem;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+  .col{display:flex;flex-direction:column;gap:.75rem}
+  .col.b{padding-top:2.5rem}
+  .tile{overflow:hidden;border-radius:1rem;background:var(--blush-100);box-shadow:0 1px 2px rgba(43,22,32,.04),0 8px 24px -12px rgba(196,92,124,.18)}
+  .tile img{aspect-ratio:1/1;object-fit:cover;width:100%;height:100%}
+  .tile.tall img{aspect-ratio:4/5}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .float{animation:floaty 6s ease-in-out infinite}
+  .float-d{animation:floaty 7s ease-in-out infinite;animation-delay:-2.5s}
+  /* Manifesto */
+  .manifesto{background:var(--blush-50);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5rem 0;text-align:center}
+  @media(min-width:640px){.manifesto{padding:6rem 0}}
+  .manifesto h2{max-width:56rem;margin:1.5rem auto 0;font-size:2rem;line-height:1.15}
+  @media(min-width:640px){.manifesto h2{font-size:2.5rem}}
+  @media(min-width:768px){.manifesto h2{font-size:3rem}}
+  .manifesto p{max-width:42rem;margin:2rem auto 0;color:var(--muted);font-size:1.05rem}
+  /* Sections */
+  section.pad{padding:6rem 0}
+  @media(min-width:640px){section.pad{padding:8rem 0}}
+  .sec-head{display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;align-items:flex-start}
+  @media(min-width:640px){.sec-head{flex-direction:row;align-items:flex-end}}
+  .sec-head h2{margin-top:1.25rem;font-size:2.25rem;max-width:36rem}
+  @media(min-width:640px){.sec-head h2{font-size:3rem}}
+  .sec-head .note{max-width:22rem;font-size:.875rem;color:var(--muted)}
+  /* Products */
+  .products{margin-top:3.5rem;display:grid;grid-template-columns:1fr;gap:3.5rem 2rem}
+  @media(min-width:640px){.products{grid-template-columns:1fr 1fr}}
+  @media(min-width:1024px){.products{grid-template-columns:repeat(3,1fr)}}
+  .pcard{display:flex;flex-direction:column}
+  .pimg{position:relative;aspect-ratio:4/5;border-radius:1rem;overflow:hidden;background:var(--blush-100);display:block}
+  .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+  .pcard:hover .pimg img{transform:scale(1.04)}
+  .tag{position:absolute;left:1rem;top:1rem;background:rgba(255,255,255,.95);backdrop-filter:blur(4px);padding:.25rem .75rem;border-radius:9999px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:500}
+  .pcard h3{margin-top:1.25rem;font-size:1.5rem}
+  .pcard p{margin:.5rem 0 0;font-size:.875rem;color:var(--muted);line-height:1.65}
+  .pcard .link{margin-top:1rem}
+  /* Why */
+  .why{border-top:1px solid var(--border)}
+  .why-grid{margin-top:3.5rem;display:grid;grid-template-columns:1fr;gap:1px;background:var(--border);border-radius:1rem;overflow:hidden}
+  @media(min-width:768px){.why-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1024px){.why-grid{grid-template-columns:repeat(4,1fr)}}
+  .why-grid .cell{background:#fff;padding:1.75rem}
+  .why-grid .n{font-family:var(--serif);font-size:1.875rem;color:var(--rose-400)}
+  .why-grid h3{margin-top:1.5rem;font-size:1.25rem}
+  .why-grid p{margin:.5rem 0 0;font-size:.875rem;color:var(--muted);line-height:1.65}
+  /* Custom */
+  .custom{background:var(--blush-50)}
+  .custom-grid{display:grid;gap:3rem;align-items:center}
+  @media(min-width:1024px){.custom-grid{grid-template-columns:1fr 1fr}}
+  .custom .photo{position:relative}
+  .custom .photo .frame{aspect-ratio:4/5;border-radius:1rem;overflow:hidden;background:#fff;box-shadow:0 12px 32px -16px rgba(196,92,124,.22)}
+  .custom .photo .frame img{width:100%;height:100%;object-fit:cover}
+  .custom .quote{position:absolute;bottom:-1.5rem;right:-1rem;background:#fff;padding:1rem;border-radius:.75rem;max-width:12rem;box-shadow:0 12px 32px -16px rgba(196,92,124,.22);font-family:var(--serif);font-style:italic;font-size:.875rem;line-height:1.3;display:none}
+  @media(min-width:640px){.custom .quote{display:block}}
+  .custom h2{margin-top:1.25rem;font-size:2.25rem}
+  @media(min-width:640px){.custom h2{font-size:3rem}}
+  .custom .box{margin-top:2rem;padding:1.25rem;border-radius:1rem;border:1px solid var(--border);background:#fff;font-size:.875rem}
+  /* Gifts */
+  .gifts ul{list-style:none;margin:3rem 0 0;padding:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .gifts li{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 0;border-top:1px solid var(--border)}
+  .gifts li:first-child{border-top:0}
+  .gifts li .left{display:flex;align-items:baseline;gap:1.25rem}
+  .gifts li .num{font-family:var(--serif);font-size:.875rem;color:var(--rose-400)}
+  .gifts li .label{font-size:1.125rem}
+  @media(min-width:640px){.gifts li .label{font-size:1.25rem}}
+  .gifts .heart{width:1rem;height:1rem;color:var(--rose-400)}
+  /* Process */
+  .process{background:var(--blush-50);border-top:1px solid var(--border)}
+  .steps{margin-top:3.5rem;display:grid;grid-template-columns:1fr;gap:2.5rem}
+  @media(min-width:768px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{border-top:1px solid var(--border);padding-top:1.5rem}
+  .step .n{font-family:var(--serif);font-size:1.875rem;color:var(--rose-400)}
+  .step h3{margin-top:1.25rem;font-size:1.5rem}
+  .step p{margin:.75rem 0 0;font-size:.875rem;color:var(--muted);line-height:1.65}
+  /* FAQ */
+  .faq-grid{display:grid;gap:3rem}
+  @media(min-width:1024px){.faq-grid{grid-template-columns:1fr 1.4fr}}
+  .faq{border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .faq details{border-top:1px solid var(--border)}
+  .faq details:first-child{border-top:0}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem 0;font-family:var(--serif);font-size:1.25rem;color:var(--ink)}
+  @media(min-width:640px){.faq summary{font-size:1.5rem}}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"";width:.6rem;height:.6rem;border-right:2px solid var(--rose-400);border-bottom:2px solid var(--rose-400);transform:rotate(45deg);transition:transform .2s}
+  .faq details[open] summary::after{transform:rotate(-135deg)}
+  .faq .ans{padding:0 2.5rem 1.5rem 0;color:var(--muted);font-size:.95rem;line-height:1.7}
+  /* Final CTA */
+  .final{padding:0 0 6rem}
+  @media(min-width:640px){.final{padding:0 0 8rem}}
+  .final-card{background:var(--ink);color:#fff;border-radius:1.5rem;text-align:center;padding:4rem 2rem}
+  @media(min-width:640px){.final-card{padding:6rem 4rem}}
+  .final-card h2{margin:1.5rem auto 0;font-size:2.25rem;max-width:48rem;line-height:1.15}
+  @media(min-width:640px){.final-card h2{font-size:3rem}}
+  @media(min-width:768px){.final-card h2{font-size:3.5rem}}
+  .final-card .italic{color:var(--rose-400)}
+  .final-card .eyebrow{color:var(--rose-400)}
+  .final-card .eyebrow::before{background:var(--rose-400)}
+  .final-card p{color:rgba(255,255,255,.7);max-width:36rem;margin:1.5rem auto 0;font-size:.95rem}
+  .final-card .cta{margin-top:2.5rem;display:flex;justify-content:center}
+  .btn-light{display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:var(--ink);padding:1rem 1.75rem;border-radius:9999px;font-size:.875rem;font-weight:500;transition:transform .2s}
+  .btn-light:hover{transform:scale(1.02)}
+  .btn-light svg{color:var(--wa)}
+  .small{margin-top:1.5rem;font-size:.75rem;color:rgba(255,255,255,.5)}
+  /* Footer */
+  footer{border-top:1px solid var(--border);padding:2.5rem 0}
+  .foot{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1rem;font-size:.875rem;color:var(--muted)}
+  @media(min-width:640px){.foot{flex-direction:row}}
+  /* Float WA */
+  .fab{position:fixed;bottom:1.25rem;right:1.25rem;z-index:50;background:var(--wa);color:#fff;display:inline-flex;align-items:center;gap:.5rem;padding:.875rem 1.25rem;border-radius:9999px;font-size:.875rem;font-weight:500;box-shadow:0 12px 32px -10px rgba(37,211,102,.5);transition:transform .2s}
+  .fab:hover{transform:scale(1.03)}
+  @media(min-width:640px){.fab{bottom:1.75rem;right:1.75rem}}
+</style>
+</head>
+<body id="top">
+
+<!-- WhatsApp icon SVG reused -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.7.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.6 1.4 5.1L2 22l5-1.3c1.5.8 3.2 1.3 5 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.2-.4-4.6-1.2l-.3-.2-3 .8.8-2.9-.2-.3C3.4 14.7 3 13.4 3 12c0-5 4-9 9-9s9 4 9 9-4 9-9 9z"/>
+  </symbol>
+</svg>
+
+<a class="fab" href="https://wa.me/5527992365302?text=Oi%2C%20quero%20comprar%20um%20produto%20da%203D%20Store" target="_blank" rel="noopener">
+  <svg width="20" height="20"><use href="#wa"/></svg> WhatsApp
+</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="logo"><span class="a">3D</span><span class="b">Store</span></a>
+    <nav class="nav-links">
+      <a href="#produtos">Produtos</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a href="https://wa.me/5527992365302" target="_blank" rel="noopener" class="link">WhatsApp ↗</a>
+  </div>
+</header>
+
+<section class="hero grain">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Loja de peças impressas em 3D</span>
+      <h1>Pequenas peças,<br><span class="italic">grandes encantos</span><span style="color:var(--rose-400)">.</span></h1>
+      <p class="lead">Chaveiros, dragões articulados, polvinhos, peças decorativas e presentes criativos — impressos em 3D com cuidado, um a um, em cores que você escolhe.</p>
+      <div class="actions">
+        <a class="btn-primary" href="https://wa.me/5527992365302?text=Oi%2C%20vim%20pelo%20site%20da%203D%20Store%20e%20quero%20ver%20os%20modelos%20dispon%C3%ADveis" target="_blank" rel="noopener">
+          <svg width="16" height="16"><use href="#wa"/></svg> Ver modelos no WhatsApp
+        </a>
+        <a href="#produtos" class="link">Conhecer o catálogo →</a>
+      </div>
+      <div class="meta">
+        <span>Atendimento humano</span><span>Cores sob consulta</span><span>Feito à mão</span>
+      </div>
+    </div>
+    <div class="collage">
+      <div class="col">
+        <div class="tile tall float"><img src="https://id-preview--bb7cabe3-8e66-40be-9025-c9d05bd4ea75.lovable.app/__l5e/assets-v1/1b1c3f22-6b09-4f99-9faf-9c5269ffe336/chaveiros.png" alt="Chaveiros 3D fofos"/></div>
+        <div class="tile float-d"><img src="https://id-preview--bb7cabe3-8e66-40be-9025-c9d05bd4ea75.lovable.app/__l5e/assets-v1/62ac29f5-bc7f-4dd9-938c-c32e070fad65/polvos.png" alt="Polvos articulados em 3D" onerror="this.src='https://id-preview--bb7cabe3-8e66-40be-9025-c9d05bd4ea75.lovable.app/__l5e/assets-v1/1b1c3f22-6b09-4f99-9faf-9c5269ffe336/chaveiros.png'"/></div>
+      </div>
+      <div class="col b">
+        <div class="tile float-d"><img src="https://id-preview--bb7cabe3-8e66-40be-9025-c9d05bd4ea75.lovable.app/__l5e/assets-v1/6523310f-140c-4617-af94-e08c5bf85b6b/dragao.png" alt="Dragão 3D" onerror="this.style.background='#fce4ec'"/></div>
+        <div class="tile tall float"><img src="https://id-preview--bb7cabe3-8e66-40be-9025-c9d05bd4ea75.lovable.app/__l5e/assets-v1/66fe50d7-9780-4959-8bae-1d3b75deaa34/espiral.png" alt="Peça espiral"/></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="container">
+    <span class="eyebrow">Manifesto</span>
+    <h2>Não é só uma peça impressa. <span class="italic">É aquela coisa que todo mundo pega na mão e pergunta onde comprou.</span></h2>
+    <p>A 3D Store nasceu da vontade de criar pequenos objetos que tragam alegria. Cada peça é pensada para ser bonita de olhar, gostosa de mexer e diferente do que se vê por aí.</p>
+  </div>
+</section>
+
+<section id="produtos" class="pad">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Catálogo</span>
+        <h2>Os <span class="italic">queridinhos</span> da loja</h2>
+      </div>
+      <p class="note">Modelos coloridos e articulados, cada um com a sua personalidade. Disponibilidade de cores sob consulta no WhatsApp.</p>
+    </div>
+    <div class="products">
+      <!-- Cards -->
+      <article class="pcard">
+        <a class="pimg" href="https://wa.me/5527992365302?text=Quero%20um%20drag%C3%A3o" target="_blank" rel="noopener">
+          <span class="tag">Mais querido</span>
+          <img src="https://id-preview--bb7cabe3-8e66-40be-9025-c9d05bd4ea75.lovable.app/__l5e/assets-v1/6523310f-140c-4617-af94-e08c5bf85b6b/dragao.png" alt="Dragão articulado em 3D"/>
+        </a>
+        <h3>Dragões articulados</h3>
+        <p>Flexíveis, coloridos e cheios de personalidade. O modelo que mais chama atenção pelo balanço e pelo visual.</p>
+        <a class="link" href="https://wa.me/5527992365302?text=Quero%20um%20drag%C3%A3o" target="_blank" rel="noopener">Quero um dragão →</a>
+      </article>
+      <article class="pcard">
+        <a class="pimg" href="https://wa.me/5527992365302?text=Quero%20um%20chaveiro" target="_blank" rel="noopener">
+          <span class="tag">Best-seller</span>
+          <img src="https://id-preview--bb7cabe3-8e66-40be-9025-c9d05bd4ea75.lovable.app/__l5e/assets-v1/1b1c3f22-6b09-4f99-9faf-9c5269ffe336/chaveiros.png" alt="Chaveiros 3D"/>
+        </a>
+        <h3>Chaveiros fofos</h3>
+        <p>Gatinhos, raposas, dragõezinhos e outros bichinhos para sua mochila e suas chaves.</p>
+        <a class="link" href="https://wa.me/5527992365302?text=Quero%20um%20chaveiro" target="_blank" rel="noopener">Quero um chaveiro →</a>
+      </article>
+      <article class="pcard">
+        <a class="pimg" href="https://wa.me/5527992365302?text=Quero%20um%20polvo" target="_blank" rel="noopener">
+          <span class="tag">Antiestresse</span>
+          <img src="https://id-preview--bb7cabe3-8e66-40be-9025-c9d05bd4ea75.lovable.app/__l5e/assets-v1/62ac29f5-bc7f-4dd9-938c-c32e070fad65/polvos.png" alt="Polvos articulados em 3D"/>
+        </a>
+        <h3>Polvos articulados</h3>
+        <p>Pequenos, divertidos e satisfatórios de mexer. Perfeitos para mesa, presente ou coleção.</p>
+        <a class="link" href="https://wa.me/5527992365302?text=Quero%20um%20polvo" target="_blank" rel="noopener">Quero um polvo →</a>
+      </article>
+      <article class="pcard">
+        <a class="pimg" href="https://wa.me/5527992365302?text=Quero%20uma%20pe%C3%A7a%20decorativa" target="_blank" rel="noopener">
+          <span class="tag">Decoração</span>
+          <img src="https://id-preview--bb7cabe3-8e66-40be-9025-c9d05bd4ea75.lovable.app/__l5e/assets-v1/d963fa5f-82e9-470a-b71d-d1b1f4a79002/bailarina.png" alt="Peça decorativa bailarina em 3D"/>
+        </a>
+        <h3>Peças decorativas</h3>
+        <p>Objetos delicados para o quarto, o setup ou a escrivaninha — pequenos detalhes que mudam o ambiente.</p>
+        <a class="link" href="https://wa.me/5527992365302?text=Quero%20uma%20pe%C3%A7a%20decorativa" target="_blank" rel="noopener">Quero uma peça →</a>
+      </article>
+      <article class="pcard">
+        <a class="pimg" href="https://wa.me/5527992365302?text=Quero%20ver%20os%20sensoriais" target="_blank" rel="noopener">
+          <span class="tag">Satisfying</span>
+          <img src="https://id-preview--bb7cabe3-8e66-40be-9025-c9d05bd4ea75.lovable.app/__l5e/assets-v1/66fe50d7-9780-4959-8bae-1d3b75deaa34/espiral.png" alt="Brinquedo sensorial em espiral"/>
+        </a>
+        <h3>Brinquedos sensoriais</h3>
+        <p>Modelos com movimento, textura e encaixes que prendem a atenção e ajudam a relaxar.</p>
+        <a class="link" href="https://wa.me/5527992365302?text=Quero%20ver%20os%20sensoriais" target="_blank" rel="noopener">Quero ver os modelos →</a>
+      </article>
+      <article class="pcard">
+        <a class="pimg" href="https://wa.me/5527992365302?text=Quero%20um%20presente" target="_blank" rel="noopener">
+          <span class="tag">Para presentear</span>
+          <img src="https://id-preview--bb7cabe3-8e66-40be-9025-c9d05bd4ea75.lovable.app/__l5e/assets-v1/3cfdd6d1-89a4-4dc5-9666-add77698a9b8/esfera.png" alt="Peça esférica colorida em 3D"/>
+        </a>
+        <h3>Presentes criativos</h3>
+        <p>Uma opção diferente, bonita e memorável para presentear sem cair no básico de sempre.</p>
+        <a class="link" href="https://wa.me/5527992365302?text=Quero%20um%20presente" target="_blank" rel="noopener">Quero presentear →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pad why">
+  <div class="container">
+    <div style="max-width:36rem">
+      <span class="eyebrow">Por que chama atenção</span>
+      <h2 style="margin-top:1.25rem;font-size:2.25rem">Três coisas que tornam cada peça <span class="italic">especial.</span></h2>
+    </div>
+    <div class="why-grid">
+      <div class="cell"><div class="n">01</div><h3>Movimento</h3><p>Peças articuladas, flexíveis e satisfatórias de mexer.</p></div>
+      <div class="cell"><div class="n">02</div><h3>Cores</h3><p>Rosa, lilás, degradê e combinações que você não encontra em qualquer lugar.</p></div>
+      <div class="cell"><div class="n">03</div><h3>Presente</h3><p>Perfeito para surpreender quem já cansou dos presentes comuns.</p></div>
+      <div class="cell"><div class="n">04</div><h3>Feito em 3D</h3><p>Tecnologia, criatividade e acabamento cuidadoso em cada peça.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad custom">
+  <div class="container custom-grid">
+    <div class="photo">
+      <div class="frame"><img src="https://id-preview--bb7cabe3-8e66-40be-9025-c9d05bd4ea75.lovable.app/__l5e/assets-v1/66fe50d7-9780-4959-8bae-1d3b75deaa34/espiral.png" alt="Peça 3D personalizada"/></div>
+      <div class="quote">"Cada cor combinada à mão, do jeitinho que você quiser."</div>
+    </div>
+    <div>
+      <span class="eyebrow">Personalização</span>
+      <h2>Quer uma cor, modelo ou estilo <span class="italic">só seu?</span></h2>
+      <p class="muted" style="margin-top:1.5rem;max-width:28rem;line-height:1.65">Chame no WhatsApp e veja as opções disponíveis. Alguns modelos podem ter variação de cor, tamanho e acabamento, dependendo da disponibilidade dos materiais.</p>
+      <div class="box">Rosa, lilás, branco, degradê ou bem colorido — <span class="italic">escolha o estilo que combina com você.</span></div>
+      <div style="margin-top:2rem">
+        <a class="btn-primary" href="https://wa.me/5527992365302?text=Quero%20saber%20as%20cores%20dispon%C3%ADveis" target="_blank" rel="noopener">
+          <svg width="16" height="16"><use href="#wa"/></svg> Pedir opções de cor
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad gifts">
+  <div class="container">
+    <div style="max-width:42rem">
+      <span class="eyebrow">Ideias de presente</span>
+      <h2 style="margin-top:1.25rem;font-size:2.25rem">Um presente para quem gosta de <span class="italic">coisas diferentes.</span></h2>
+      <p class="muted" style="margin-top:1.25rem">Aniversário, lembrancinha, decoração, coleção, ou só uma surpresa fora do comum.</p>
+    </div>
+    <ul>
+      <li><div class="left"><span class="num">01</span><span class="label">Para amigos</span></div><span class="heart">♡</span></li>
+      <li><div class="left"><span class="num">02</span><span class="label">Para crianças</span></div><span class="heart">♡</span></li>
+      <li><div class="left"><span class="num">03</span><span class="label">Para namorados</span></div><span class="heart">♡</span></li>
+      <li><div class="left"><span class="num">04</span><span class="label">Para decorar o setup</span></div><span class="heart">♡</span></li>
+      <li><div class="left"><span class="num">05</span><span class="label">Para colecionadores</span></div><span class="heart">♡</span></li>
+      <li><div class="left"><span class="num">06</span><span class="label">Para quem ama coisas fofas</span></div><span class="heart">♡</span></li>
+    </ul>
+    <div style="margin-top:2.5rem">
+      <a class="btn-ghost" href="https://wa.me/5527992365302?text=Me%20ajuda%20a%20escolher%20um%20presente" target="_blank" rel="noopener">Me ajuda a escolher um presente →</a>
+    </div>
+  </div>
+</section>
+
+<section id="processo" class="pad process">
+  <div class="container">
+    <div style="max-width:32rem">
+      <span class="eyebrow">Como funciona</span>
+      <h2 style="margin-top:1.25rem;font-size:2.25rem">Simples, direto e <span class="italic">sem complicação.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Chama no WhatsApp</h3><p>Conta o que você procura — modelo, cor, ocasião.</p></div>
+      <div class="step"><div class="n">02</div><h3>Recebe opções e fotos</h3><p>Te mostro o que está disponível e o que dá para fazer.</p></div>
+      <div class="step"><div class="n">03</div><h3>Combinamos o pedido</h3><p>Você escolhe, eu produzo com carinho e combinamos a entrega.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="pad">
+  <div class="container faq-grid">
+    <div>
+      <span class="eyebrow">Dúvidas</span>
+      <h2 style="margin-top:1.25rem;font-size:2.25rem">Perguntas <span class="italic">frequentes</span></h2>
+      <p class="muted" style="margin-top:1.25rem;max-width:24rem;font-size:.875rem">Não achou sua dúvida? É só me chamar no WhatsApp, respondo rapidinho.</p>
+    </div>
+    <div class="faq">
+      <details open><summary>Os produtos são resistentes?</summary><div class="ans">Sim. São feitos em impressão 3D com material adequado para peças decorativas, chaveiros e itens articulados. Como qualquer peça criativa, o cuidado no uso ajuda a aumentar a durabilidade.</div></details>
+      <details><summary>Posso escolher a cor?</summary><div class="ans">Depende da disponibilidade de material e do modelo escolhido. Chame no WhatsApp para ver as cores disponíveis no momento.</div></details>
+      <details><summary>Tem pronta entrega?</summary><div class="ans">Alguns modelos podem estar disponíveis para pronta entrega, enquanto outros podem ser feitos sob encomenda.</div></details>
+      <details><summary>Vocês fazem encomenda personalizada?</summary><div class="ans">Alguns produtos podem ser personalizados ou produzidos em cores específicas. O ideal é chamar no WhatsApp e explicar o que você deseja.</div></details>
+      <details><summary>Serve para presente?</summary><div class="ans">Sim. São produtos diferentes, criativos e muito bons para surpreender alguém com algo que foge do comum.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="container">
+    <div class="final-card">
+      <span class="eyebrow">Bora?</span>
+      <h2>Seu próximo objeto favorito está a <span class="italic">uma mensagem</span> de distância.</h2>
+      <p>Me chama no WhatsApp para ver os modelos disponíveis, as cores do momento e combinar o seu pedido.</p>
+      <div class="cta">
+        <a class="btn-light" href="https://wa.me/5527992365302?text=Quero%20comprar%20pelo%20site" target="_blank" rel="noopener">
+          <svg width="20" height="20"><use href="#wa"/></svg> Comprar pelo WhatsApp
+        </a>
+      </div>
+      <p class="small">Resposta rápida · Modelos criativos · Cores sob consulta</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot">
+    <div class="logo"><span class="a">3D</span><span class="b">Store</span></div>
+    <p>© 2026 3D Store · Peças impressas em 3D, feitas com carinho.</p>
+    <a href="https://wa.me/5527992365302" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</footer>
+
+</body>
+</html>
